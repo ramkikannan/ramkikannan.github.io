@@ -1,0 +1,71 @@
+.pub-page-links
+    display: flex
+    flex-wrap: wrap
+    gap: 0.8rem
+    margin-bottom: 3rem
+
+.pub-ext-link
+    display: inline-block
+    font-size: 1.3rem
+    font-weight: 500
+    color: $accent
+    border: 1.5px solid $accent
+    border-radius: 6px
+    padding: 0.4rem 1rem
+    text-decoration: none
+    transition: all 0.2s ease
+
+    &:hover
+        background: $accent
+        color: white
+        text-decoration: none
+
+// BibTeX rendered entries
+.pub-year-group
+    margin-bottom: 1rem
+
+.pub-bib-entry
+    display: grid
+    grid-template-columns: 52px 1fr
+    gap: 1.5rem
+    align-items: start
+    padding: 1.5rem 0
+    border-bottom: 1px solid $border
+
+    &:last-child
+        border-bottom: none
+
+    @media #{$mobile}
+        grid-template-columns: 1fr
+        gap: 0.4rem
+
+.pub-bib-year
+    font-size: 1.2rem
+    font-weight: 600
+    color: $text-muted
+    padding-top: 0.3rem
+    font-variant-numeric: tabular-nums
+
+.pub-bib-body
+    display: flex
+    flex-direction: column
+    gap: 0.3rem
+
+.pub-bib-title
+    font-size: 1.45rem
+    font-weight: 500
+    color: $text
+    margin: 0
+    line-height: 1.5
+
+.pub-bib-authors
+    font-size: 1.3rem
+    color: $text-secondary
+    margin: 0
+    line-height: 1.5
+
+.pub-bib-venue
+    font-size: 1.3rem
+    color: $text-muted
+    margin: 0
+    line-height: 1.5

@@ -1,0 +1,199 @@
+.about-container
+    max-width: 900px
+    margin: 0 auto
+    padding: 2rem 1rem
+
+.about-header
+    display: flex
+    align-items: center
+    gap: 2.5rem
+    margin-bottom: 3.5rem
+    flex-wrap: wrap
+
+.about-image
+    width: 380px
+    height: 280px
+    object-fit: cover
+    border-radius: 10px
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1)
+
+.about-intro
+    flex: 1
+    min-width: 280px
+
+    h1
+        font-size: 3rem
+        margin: 0 0 1rem 0
+
+.lead
+    font-size: 1.4rem
+    color: $text-secondary
+    margin: 0
+    line-height: 1.6
+
+.about-section
+    margin-bottom: 3.5rem
+
+    h2
+        font-family: $fontSerif
+        font-size: 2.2rem
+        font-weight: 400
+        color: $text
+        border-bottom: 2px solid $border
+        padding-bottom: 0.6rem
+        margin-bottom: 1.8rem
+
+.research-grid
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))
+    gap: 1.5rem
+    margin-top: 1.5rem
+
+.research-item
+    background: $surface
+    padding: 1.5rem
+    border-radius: 8px
+    border: 1.5px solid $border
+
+    h3
+        color: $text
+        margin: 0 0 0.6rem 0
+        font-size: 1.4rem
+        font-weight: 600
+
+    p
+        color: $text-secondary
+        margin: 0
+        line-height: 1.6
+        font-size: 1.35rem
+
+.experience-timeline
+    margin-top: 1.5rem
+
+.experience-item
+    margin-bottom: 1.5rem
+    padding: 1.5rem
+    background: $surface
+    border-radius: 8px
+    border: 1.5px solid $border
+    border-left: 4px solid $accent
+
+.experience-header
+    display: flex
+    justify-content: space-between
+    align-items: flex-start
+    margin-bottom: 0.4rem
+    flex-wrap: wrap
+
+    h3
+        color: $text
+        margin: 0
+        font-size: 1.45rem
+        flex: 1
+
+.experience-date
+    color: $accent
+    font-weight: 600
+    font-size: 1.2rem
+    margin-left: 1rem
+
+.experience-org
+    color: $text-secondary
+    font-weight: 600
+    margin: 0 0 0.4rem 0
+    font-size: 1.3rem
+
+.media-item
+    background: $surface
+    padding: 1.5rem
+    border-radius: 8px
+    border: 1.5px solid $border
+
+    h3
+        color: $text
+        margin: 0 0 1rem 0
+        font-size: 1.4rem
+
+    ul
+        list-style: none
+        padding: 0
+        margin: 0
+
+    li
+        padding: 0.6rem 0
+        border-bottom: 1px solid $border
+        font-size: 1.35rem
+
+        &:last-child
+            border-bottom: none
+
+    a
+        color: $accent
+        text-decoration: none
+
+        &:hover
+            text-decoration: underline
+
+.achievements
+    list-style: none
+    padding: 0
+
+    li
+        padding: 0.6rem 0 0.6rem 2rem
+        border-bottom: 1px solid $border
+        position: relative
+        font-size: 1.4rem
+
+        &:before
+            content: "✓"
+            position: absolute
+            left: 0
+            color: $accent
+            font-weight: bold
+
+        &:last-child
+            border-bottom: none
+
+.education-item
+    margin-bottom: 1.5rem
+    padding: 1.2rem 1.5rem
+    background: $surface
+    border-radius: 8px
+    border: 1.5px solid $border
+
+    h3
+        color: $text
+        margin: 0 0 0.4rem 0
+        font-size: 1.45rem
+
+    p
+        margin: 0.2rem 0
+        color: $text-secondary
+        font-size: 1.35rem
+
+    em
+        color: $text-muted
+        font-style: italic
+
+@media (max-width: 768px)
+    .about-header
+        flex-direction: column
+        text-align: center
+
+    .about-image
+        width: 280px
+        height: 210px
+
+    .about-intro h1
+        font-size: 2.4rem
+
+    .research-grid
+        grid-template-columns: 1fr
+
+    .experience-header
+        flex-direction: column
+        align-items: flex-start
+
+    .experience-date
+        margin-left: 0
+        margin-top: 0.4rem

@@ -5,25 +5,38 @@
 %}{% assign showHeader = true %}{% endif %}
 
 {% if showHeader == true %}
-    <header class="header-home {% if site.animation %}animated{% endif %}">
-        <div class="header-content">
-            {% if site.about %}
-                <a class="link" href="{{ site.url }}/about">
-                    <img class="selfie" alt="{{ site.name }}" src="{% if site.external-image %}{{ site.picture }}{% else %}{{ site.url }}/{{ site.picture }}{% endif %}" />
-                </a>
-            {% else %}
-                <span class="link">
-                    <img class="selfie" alt="{{ site.name }}" src="{% if site.external-image %}{{ site.picture }}{% else %}{{ site.url }}/{{ site.picture }}{% endif %}" />
-                </span>
-            {% endif %}
-
-            <div class="header-text">
-                <h1 class="title">{{ site.name }}</h1>
-                <h2 class="description">{{ site.bio }}</h2>
+<header class="hero {% if site.animation %}animated{% endif %}">
+    <div class="hero-inner">
+        <div class="hero-photo">
+            <img src="{{ site.url }}/assets/images/profile.jpg" alt="{{ site.name }}" />
+        </div>
+        <div class="hero-content">
+            <p class="hero-affiliation">Oak Ridge National Laboratory &mdash; Knoxville, TN</p>
+            <h1 class="hero-name">Ramki Kannan</h1>
+            <p class="hero-title">Distinguished R&amp;D Staff &middot; Group Leader, Discrete Algorithms</p>
+            <p class="hero-tagline">Accelerating scientific discovery through distributed machine learning and graph algorithms on HPC platforms &mdash; reducing computation from weeks to seconds.</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-num">26+</span>
+                    <span class="stat-label">US Patents</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-num">$35M+</span>
+                    <span class="stat-label">Research Funded</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-num">100+</span>
+                    <span class="stat-label">Publications</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-num">2&times;</span>
+                    <span class="stat-label">Gordon Bell Finalist</span>
+                </div>
+            </div>
+            <div class="hero-links">
                 {% include social-links.html %}
             </div>
         </div>
-    </header>
+    </div>
+</header>
 {% endif %}
-
-{% include nav.html %}

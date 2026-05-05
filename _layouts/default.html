@@ -20,10 +20,10 @@ layout: compress
 
     {% include favicon.html %}
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: DM Serif Display + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="canonical" href="{{ site.url }}{{ page.url | replace:'index.html','' }}">
     <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}{{ "/feed.xml" }}" />
@@ -37,12 +37,12 @@ layout: compress
 
     <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/pcooksey/bibtex-js@1.0.0/src/bibtex_js.js"></script>
     <bibtex src="/ramki.bib"></bibtex>
-    <!-- Or include minified version -->
-    <!-- <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/pcooksey/bibtex-js@1.0.0/src/bibtex_js.min.js"></script> -->
-    <!-- <script src="https://www.w3schools.com/lib/w3.js"></script> -->
 
 </head>
 <body>
+
+    {% include nav.html %}
+    {% include header.html %}
 
     <div class="wrapper-{% if site.width == "normal" %}normal{% elsif site.width == "large" %}large{% endif %}">
         {% if page.tag %}
@@ -56,10 +56,32 @@ layout: compress
         {% endif %}
 
             {{ content }}
+
+            {% include footer.html %}
         </div>
     </div>
 
     {% include icons.html %}
+
+    <script>
+    (function() {
+        var toggle = document.querySelector('.nav-toggle');
+        var links = document.querySelector('.nav-links');
+        if (!toggle || !links) return;
+        toggle.addEventListener('click', function() {
+            var open = links.classList.toggle('open');
+            toggle.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', open);
+        });
+        document.addEventListener('click', function(e) {
+            if (!toggle.contains(e.target) && !links.contains(e.target)) {
+                links.classList.remove('open');
+                toggle.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    })();
+    </script>
 
 </body>
 </html>

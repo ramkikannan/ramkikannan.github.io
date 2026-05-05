@@ -1,65 +1,145 @@
-.header-home
-    display: block
-    margin: 0 auto
-    text-align: center
-    position: relative
-    z-index: 99
-    padding: 4rem 0
+.hero
+    padding: 5rem 0 4rem
+    padding-top: calc(5rem + 60px)
+    background: $surface
+    border-bottom: 1px solid $border
 
-    .header-content
-        display: flex
-        flex-direction: column
-        align-items: center
+    @media #{$below}
+        padding: 4rem 0 3rem
+        padding-top: calc(4rem + 60px)
+
+.hero-inner
+    max-width: 1100px
+    margin: 0 auto
+    padding: 0 2rem
+    display: grid
+    grid-template-columns: 280px 1fr
+    gap: 4rem
+    align-items: center
+
+    @media #{$below}
+        grid-template-columns: 1fr
+        gap: 2.5rem
+        text-align: center
+
+    @media #{$mobile}
         gap: 2rem
 
-        @media #{$above}
-            flex-direction: row
-            text-align: left
-            gap: 3rem
-
-    > .link > .selfie,
-    .header-content > .link > .selfie
-        width: 140px
-        height: 140px
+.hero-photo
+    img
+        width: 100%
+        aspect-ratio: 3 / 4
         object-fit: cover
-        border-radius: 50%
-        transition: all 0.3s ease
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)
+        object-position: top
+        border-radius: 12px
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12)
+        display: block
 
-        &:hover
-            transform: translateY(-2px)
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15)
+    @media #{$below}
+        max-width: 200px
+        margin: 0 auto
 
-    .header-text
-        flex: 1
+        img
+            aspect-ratio: 1 / 1
+            border-radius: 50%
+
+.hero-affiliation
+    font-size: 1.25rem
+    font-weight: 500
+    color: $accent
+    letter-spacing: 0.3px
+    margin-bottom: 0.6rem
+    text-transform: uppercase
+
+.hero-name
+    font-family: $fontSerif
+    font-size: 4.8rem
+    font-weight: 400
+    color: $text
+    margin: 0 0 0.8rem
+    line-height: 1.1
+    letter-spacing: -1px
+
+    @media #{$below}
+        font-size: 3.6rem
+
+    @media #{$mobile}
+        font-size: 3rem
+
+.hero-title
+    font-size: 1.5rem
+    font-weight: 400
+    color: $text-secondary
+    margin: 0 0 1.2rem
+    line-height: 1.5
+
+.hero-tagline
+    font-size: 1.5rem
+    line-height: 1.7
+    color: $text-secondary
+    margin-bottom: 2rem
+    max-width: 560px
+
+    @media #{$below}
+        margin-left: auto
+        margin-right: auto
+
+.hero-stats
+    display: flex
+    gap: 2rem
+    margin-bottom: 2rem
+    flex-wrap: wrap
+
+    @media #{$below}
+        justify-content: center
+
+    @media #{$mobile}
+        gap: 1.5rem
+
+.hero-stat
+    display: flex
+    flex-direction: column
+
+.stat-num
+    font-size: 2rem
+    font-weight: 700
+    color: $text
+    line-height: 1.1
+
+.stat-label
+    font-size: 1.15rem
+    color: $text-muted
+    font-weight: 400
+    margin-top: 0.2rem
+
+.hero-links
+    .social-links
         display: flex
-        flex-direction: column
-        align-items: center
+        gap: 0.6rem
+        flex-wrap: wrap
 
-    > .title,
-    .header-text > .title
-        font-size: 3.5rem
-        font-weight: 700
-        margin: 0 0 1rem
-        color: $beta
-        line-height: 1.2
+        @media #{$below}
+            justify-content: center
 
-        @media #{$mobile}
-            font-size: 2.8rem
+        a.link
+            display: inline-flex
+            align-items: center
+            justify-content: center
+            width: 36px
+            height: 36px
+            border-radius: 8px
+            border: 1.5px solid $border
+            color: $text-secondary
+            text-decoration: none
+            transition: all 0.2s ease
+            background: $surface
 
-    > .description,
-    .header-text > .description
-        font-size: 1.4rem
-        font-weight: 400
-        color: $alpha
-        margin: 0 0 2rem
-        line-height: 1.6
-        max-width: 600px
+            &:hover
+                border-color: $accent
+                color: $accent
+                background: $accent-light
 
-        @media #{$mobile}
-            font-size: 1.2rem
-
-        // if you put some links in your bio. ;)
-        a
-            font-weight: 400
-            color: $accent
+            .icon
+                width: 16px
+                height: 16px
+                fill: currentColor
